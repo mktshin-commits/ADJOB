@@ -4822,5 +4822,59 @@
         "techStack": [],
         "isMember": false,
         "id": 265
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)디엠씨미디어",
+        "title": "[디엠씨미디어] 디지털마케팅 미디어플래너 경력 채용",
+        "matchedCategories": [
+            "기타"
+        ],
+        "experience": [
+            "경력 1~10년"
+        ],
+        "location": "서울 강남구",
+        "deadline": "2026-12-27",
+        "posted_date": "2026-11-27",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55691548&location=ts&searchword=%EB%AF%B8%EB%94%94%EC%96%B4%EB%A0%99&searchType=search&paid_fl=n&search_uuid=ff8b44d7-08dc-45f0-8625-c61ff4622acb",
+        "techStack": [],
+        "isMember": false,
+        "id": 266
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)남유에프엔씨",
+        "title": "[뷰티/건강식품 전문브랜드] 글로벌 퍼포먼스마케팅 경력직",
+        "matchedCategories": [
+            "기타"
+        ],
+        "experience": [
+            "경력 5~10년"
+        ],
+        "location": "서울 서초구",
+        "deadline": "2027-01-26",
+        "posted_date": "2026-11-27",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55689069&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=f5b87246-1fdf-4dac-9b90-37c719df4be1",
+        "techStack": [],
+        "isMember": false,
+        "id": 267
+    },
+    {
+        "platform": "Saramin",
+        "company": "주식회사오컬트랩",
+        "title": "화장품 브랜드 마케팅 팀장  IMC · 퍼포먼스 마케팅",
+        "matchedCategories": [
+            "퍼포먼스"
+        ],
+        "experience": [
+            "경력1년↑"
+        ],
+        "location": "서울 마포구",
+        "deadline": "2026-12-27",
+        "posted_date": "2026-11-27",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55687932&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=f5b87246-1fdf-4dac-9b90-37c719df4be1",
+        "techStack": [],
+        "isMember": false,
+        "id": 268
     }
 ]
