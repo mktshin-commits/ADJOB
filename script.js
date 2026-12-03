@@ -2,47 +2,161 @@ let ALL_JOBS = []; // Data from jobs.json will be stored here
 let KODA_MEMBERS = []; // Data from members.json will be stored here
 
 // 1. 직무 분류 엔진 설정 (컬러 매핑 포함)
+//    탭 순서와 동일하게 정의한다: AE · 기획/전략 · AI크리에이티브 · 디자인 · AI마케터 · 소셜/콘텐츠 · 테크/AI
 const JOB_CATEGORIES = {
+    "AE": {
+        // 어카운트(고객사 대응·캠페인 운영) 직군. AM·PM·클라이언트는 다른 직군에도 흔히 쓰이는 약어라
+        // weakKeywords 로 두고, 광고/대행 문맥(아래 AE_CONTEXT)이 함께 있을 때만 AE 로 분류한다.
+        keywords: ["AE", "어카운트", "Account Executive", "Account Manager", "캠페인 매니저", "캠페인매니저",
+                   "캠페인 관리", "캠페인관리", "광고 영업", "광고영업", "광고영업팀", "마케팅 영업", "마케팅영업",
+                   "고객사 관리", "고객사관리", "광고주 관리", "광고주관리", "프로젝트 매니저", "프로젝트매니저"],
+        weakKeywords: ["AM", "PM", "클라이언트"],
+        color: "#E0E7FF", 
+        textColor: "#3730A3", // 인디고 계열
+        chartColor: "#6366F1"
+    },
     "기획/전략": {
-        keywords: ["AE", "AP", "매체 플래너", "캠페인 플래너", "기획", "전략"],
+        keywords: ["AP", "매체 플래너", "매체플래너", "미디어 플래너", "미디어플래너", "캠페인 플래너", "플래너", "플래닝",
+                   "전략기획", "브랜드 전략", "브랜드전략", "마케팅 전략", "마케팅전략", "브랜드 기획", "브랜드기획",
+                   "마케팅 기획", "마케팅기획", "서비스 기획", "사업 기획", "사업기획", "IMC",
+                   "프로덕트 오너", "프로덕트오너", "PO", "기획", "전략"],
         color: "#E0F2FE", 
-        textColor: "#0369A1"
+        textColor: "#0369A1",
+        chartColor: "#0EA5E9"
     },
-    "크리에이티브": {
-        keywords: ["카피", "아트", "디자인", "영상 PD", "카피라이터", "아트디렉터", "디자이너"],
+    "AI크리에이티브": {
+        // 카피·영상·공간 제작 + 생성형 AI 로 만드는 제작 직군
+        keywords: ["AI 크리에이티브", "AI크리에이티브", "AI 영상", "AI영상", "AI 이미지", "AI이미지",
+                   "AI 제작", "AI제작", "생성형 영상", "생성형영상", "생성형 이미지", "생성형이미지",
+                   "미드저니", "Midjourney", "Runway", "Sora", "소라",
+                   "카피라이터", "카피", "크리에이티브 디렉터", "크리에이티브", "CD",
+                   "영상 PD", "영상PD", "유튜브 PD", "광고 PD", "PD", "영상 편집", "영상편집", "편집자",
+                   "콘텐츠 제작", "콘텐츠제작", "영상 제작", "영상제작", "제작", "촬영", "연출", "시나리오", "작가",
+                   "전시", "팝업", "공간 기획", "공간기획", "행사 기획", "행사기획", "이벤트 기획", "프로모션 기획", "프로모션기획"],
         color: "#FCE7F3", 
-        textColor: "#BE185D" // 핑크 계열
+        textColor: "#BE185D", // 핑크 계열
+        chartColor: "#EC4899"
     },
-    "퍼포먼스": {
-        keywords: ["퍼포먼스 마케팅", "미디어 바잉", "데이터 분석", "퍼포먼스", "매체사", "ROAS"],
+    "디자인": {
+        keywords: ["디자이너", "디자인", "아트디렉터", "아트 디렉터", "아트",
+                   "UI/UX", "UIUX", "UI", "UX", "웹디자인", "웹디", "그래픽",
+                   "모션그래픽", "모션 그래픽", "모션", "브랜드 디자인", "브랜드디자인", "패키지 디자인", "패키지",
+                   "편집디자인", "편집 디자인", "시각디자인", "시각 디자인", "컨셉디자인", "제품디자인", "3D",
+                   "일러스트"],
+        color: "#F3E8FF", 
+        textColor: "#7E22CE", // 퍼플 계열
+        chartColor: "#A855F7"
+    },
+    "AI마케터": {
+        keywords: ["AI 마케터", "AI마케터", "AI 마케팅", "AI마케팅", "AI 광고", "AI광고",
+                   "퍼포먼스 마케팅", "퍼포먼스마케팅", "퍼포먼스 마케터", "퍼포먼스마케터", "퍼포먼스",
+                   "그로스", "미디어 바잉", "미디어바잉", "바잉", "매체 운영", "매체운영", "매체사", "미디어렙",
+                   "ROAS", "CPA", "CRM", "데이터 분석", "데이터분석", "GA4", "마케팅 자동화", "마케팅자동화",
+                   "생성형 AI", "생성형AI", "프롬프트", "에이전트", "AX", "SA", "DA", "SEM", "SEO",
+                   "광고 운영", "광고운영", "광고운영지원", "온라인 광고", "온라인광고", "디지털 광고", "디지털광고",
+                   "광고 마케터", "광고마케터", "앱 마케팅", "앱마케팅", "A/B 테스트", "리타게팅",
+                   "마케팅", "마케터"],
         color: "#F0FDF4", 
-        textColor: "#15803D"
+        textColor: "#15803D",
+        chartColor: "#10B981"
     },
     "소셜/콘텐츠": {
-        keywords: ["SNS 에디터", "인플루언서", "바이럴", "콘텐츠", "SNS", "유튜브"],
+        keywords: ["SNS", "소셜", "인플루언서", "바이럴", "콘텐츠 마케터", "콘텐츠마케터", 
+                   "콘텐츠 에디터", "콘텐츠에디터", "에디터", "블로그", "커뮤니티", "채널 운영", "채널운영",
+                   "숏폼", "릴스", "틱톡", "유튜브", "콘텐츠"],
         color: "#FFF7ED", 
-        textColor: "#C2410C"
+        textColor: "#C2410C",
+        chartColor: "#F59E0B"
     },
     "테크/AI": {
-        keywords: ["마케팅 엔지니어", "AI 프롬프트", "데이터 엔지니어", "AI", "GA4", "개발"],
+        keywords: ["개발자", "개발팀", "개발직", "엔지니어", "프론트엔드", "프론트 엔드", "백엔드", "백 엔드", "풀스택", "소프트웨어",
+                   "데이터 엔지니어", "데이터엔지니어", "데이터 사이언티스트", "머신러닝", "딥러닝", "AI 개발", "AI개발", "AI 엔지니어",
+                   "LLM", "RAG", "인프라", "DevOps", "IT", "테크", "앱 개발", "앱개발", "웹 개발", "웹개발", "서버 개발", "서버",
+                   "클라우드", "프로그래밍", "정보보안", "네트워크", "QA", "프로그래머"],
         color: "#EFF6FF", 
-        textColor: "#1D4ED8" // 블루 계열
+        textColor: "#1D4ED8", // 블루 계열
+        chartColor: "#3B82F6"
     }
 };
 
-function matchCategories(title, techStacks = []) {
+// AE 의 약어 키워드(AM·PM·클라이언트)를 인정하는 광고/대행 문맥어
+const AE_CONTEXT = ["광고", "대행", "캠페인", "프로모션", "이벤트", "BTL", "어카운트", "AE", "매체"];
+
+// "AI"는 단독으로 쓰이면 개발 공고와 마케팅 공고를 구분할 수 없으므로 문맥어와 함께 볼 때만 분류한다.
+const AI_MARKETING_CONTEXT = ["마케팅", "마케터", "광고", "퍼포먼스", "캠페인", "그로스", "CRM", "콘텐츠"];
+const AI_TECH_CONTEXT = ["개발", "엔지니어", "서비스", "플랫폼", "솔루션", "리서처", "연구", "모델", "백엔드", "프론트", "인프라", "데이터", "LLM", "RAG", "프로덕트"];
+
+function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// 짧은 영문 약어(AI·UI·IT·CD 등)는 단어 경계로만 매칭해 'GUI', 'DIGITAL' 같은 단어에 걸리지 않게 한다.
+function hasKeyword(haystack, compactText, keyword) {
+    const kw = keyword.toLowerCase();
+    if (/^[a-z][a-z0-9/.#+-]*$/.test(kw) && kw.length <= 4) {
+        const pattern = new RegExp(`(^|[^a-z0-9])${escapeRegExp(kw)}([^a-z0-9]|$)`, "i");
+        return pattern.test(haystack);
+    }
+    return compactText.includes(kw.replace(/\s+/g, ""));
+}
+
+function classifyText(text) {
     const matched = new Set();
-    const combinedText = (title + " " + techStacks.join(" ")).toLowerCase();
+    const compact = text.replace(/\s+/g, "");
+
+    const aeContext = AE_CONTEXT.some(k => hasKeyword(text, compact, k));
 
     for (const [category, data] of Object.entries(JOB_CATEGORIES)) {
         for (const kw of data.keywords) {
-            if (combinedText.includes(kw.toLowerCase())) {
+            if (hasKeyword(text, compact, kw)) {
                 matched.add(category);
                 break;
             }
         }
+        if (data.weakKeywords && aeContext) {
+            for (const kw of data.weakKeywords) {
+                if (hasKeyword(text, compact, kw)) {
+                    matched.add(category);
+                    break;
+                }
+            }
+        }
     }
-    
+
+    // AI 문맥 판별 ("AI" 단독 매칭 금지)
+    if (hasKeyword(text, compact, "AI")) {
+        const isMarketing = AI_MARKETING_CONTEXT.some(k => hasKeyword(text, compact, k));
+        const isTech = AI_TECH_CONTEXT.some(k => hasKeyword(text, compact, k));
+        if (isMarketing) matched.add("AI마케터");
+        if (isTech) matched.add("테크/AI");
+        // 문맥어가 전혀 없고 다른 분류도 없으면 AI 직군으로 본다.
+        if (!isMarketing && !isTech && matched.size === 0) matched.add("테크/AI");
+    }
+    return matched;
+}
+
+// 카드·상세에서 태그를 보여줄 때는 구분이 뚜렷한 직군을 앞세우고, 가장 넓은 '기획/전략'은 뒤로 둔다.
+const CATEGORY_DISPLAY_ORDER = ["AE", "디자인", "테크/AI", "AI크리에이티브", "AI마케터", "소셜/콘텐츠", "기획/전략"];
+
+function sortCategoriesForDisplay(categories) {
+    return [...categories].sort((a, b) => {
+        const ia = CATEGORY_DISPLAY_ORDER.indexOf(a);
+        const ib = CATEGORY_DISPLAY_ORDER.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+}
+
+function matchCategories(title, techStacks = []) {
+    const tags = Array.isArray(techStacks) ? techStacks : [];
+    const titleText = String(title || "").toLowerCase();
+
+    // 제목을 먼저 본다. 제목만으로 분류되지 않을 때만 직무 태그(사람인 '직무분야')로 보완한다.
+    // (태그까지 같이 쓰면 사람인 AE 공고가 거의 모든 탭에 걸려 탭이 구분 역할을 못 하기 때문)
+    let matched = classifyText(titleText);
+    if (matched.size === 0 && tags.length > 0) {
+        matched = classifyText((titleText + " " + tags.join(" ")).toLowerCase());
+    }
+
     return Array.from(matched);
 }
 
@@ -189,7 +303,8 @@ function renderJobs(jobs) {
             : 'https://www.jobkorea.co.kr/favicon.ico';
 
         // 하단 태그 구성 (#직무, #경력, #지역)
-        const jobCategoryTag = job.matchedCategories.length > 0 ? `#${job.matchedCategories[0]}` : '';
+        const jobCategoryTags = sortCategoriesForDisplay(job.matchedCategories)
+            .slice(0, 2).map(cat => `<span>#${cat}</span>`).join('');
         const expTag = job.experience.length > 0 ? `#${job.experience[0]}` : '';
         const locTag = `#${job.location.split(' ')[1] || job.location}`;
 
@@ -205,7 +320,7 @@ function renderJobs(jobs) {
             </div>
             <h2 class="job-title">${job.title}</h2>
             <div class="job-tags">
-                <span>${jobCategoryTag}</span>
+                ${jobCategoryTags}
                 <span>${expTag}</span>
                 <span>${locTag}</span>
             </div>
@@ -449,19 +564,21 @@ function renderStatsView() {
     });
 
     // 3. 직무별 비중 차트 (Pie)
-    const pieData = Object.keys(JOB_CATEGORIES).map(cat => {
+    const categoryNames = Object.keys(JOB_CATEGORIES);
+    const pieData = categoryNames.map(cat => {
         return ALL_JOBS.filter(j => j.matchedCategories.includes(cat)).length;
     });
+    const pieColors = categoryNames.map(cat => JOB_CATEGORIES[cat].chartColor || '#94A3B8');
 
     if (jobDistributionChart) jobDistributionChart.destroy();
     const ctxPie = document.getElementById('jobDistributionChart').getContext('2d');
     jobDistributionChart = new Chart(ctxPie, {
         type: 'doughnut',
         data: {
-            labels: Object.keys(JOB_CATEGORIES),
+            labels: categoryNames,
             datasets: [{
                 data: pieData,
-                backgroundColor: ['#3B82F6', '#EC4899', '#10B981', '#F59E0B', '#6366F1']
+                backgroundColor: pieColors
             }]
         },
         options: {
@@ -519,17 +636,17 @@ window.filterByCompany = function(companyName) {
 
 function showDetail(job) {
     let kodaBadge = job.isMember ? `<span class="highlight-tag tag-kodaa" style="margin-left:10px;">✨ 인증 회원사</span>` : '';
-    const catTags = job.matchedCategories.map(cat => {
+    const catTags = sortCategoriesForDisplay(job.matchedCategories).map(cat => {
         const style = JOB_CATEGORIES[cat] || { color: '#F1F5F9', textColor: '#475569' };
         return `<span class="highlight-tag" style="background-color: ${style.color}; color: ${style.textColor}; margin-right: 5px;">${cat}</span>`;
     }).join('');
-    const techTags = job.techStack.map(tech => `<span>${tech}</span>`).join('');
+    const techTags = (job.techStack || []).map(tech => `<span>${tech}</span>`).join('');
 
     modalBody.innerHTML = `
         <div class="modal-company">${job.company} ${kodaBadge}</div>
         <h2 class="modal-title">${job.title}</h2>
         <div style="margin-bottom: 1rem; color: #718096; font-size: 0.95rem; font-weight: 600;">
-            <span>📍 ${job.location}</span> | <span>💼 ${job.experience.join(', ')}</span> | <span>💰 ${job.salary}</span>
+            <span>📍 ${job.location}</span> | <span>💼 ${job.experience.join(', ')}</span> | <span>💰 ${job.salary || '면접 후 결정'}</span>
         </div>
         <div class="job-tags" style="margin-bottom: 2rem;">
             ${catTags}
