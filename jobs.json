@@ -21134,5 +21134,923 @@
         ],
         "isMember": false,
         "id": 926
+    },
+    {
+        "platform": "Saramin",
+        "company": "주식회사 창강애드",
+        "title": "광고대행사 창강애드 광고사업본부 정규직 채용",
+        "matchedCategories": [],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 중구",
+        "salary": "3,000 만원",
+        "deadline": "2026-12-30",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55807232&location=ts&searchword=%EA%B4%91%EA%B3%A0+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=d8de8a47-d0b0-4145-84af-adb317f4a82b",
+        "techStack": [
+            "사무직",
+            "옥외광고",
+            "광고대행사"
+        ],
+        "isMember": false,
+        "id": 927
+    },
+    {
+        "platform": "Saramin",
+        "company": "레오버넷(주)",
+        "title": "[외국계/광고대행사] HR Payroll 실무자 채용",
+        "matchedCategories": [],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 중구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55820852&location=ts&searchword=%EA%B4%91%EA%B3%A0+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=d8de8a47-d0b0-4145-84af-adb317f4a82b",
+        "techStack": [
+            "급여(Payroll)",
+            "아웃소싱",
+            "인사",
+            "광고대행사"
+        ],
+        "isMember": false,
+        "id": 928
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)크리앤비",
+        "title": "[크리앤비] 온라인 광고대행사 경력 마케팅 AE (대리~과장급)",
+        "matchedCategories": [
+            "AE",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 4~10년"
+        ],
+        "location": "서울 마포구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-09",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806628&location=ts&searchword=%EA%B4%91%EA%B3%A0+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=d8de8a47-d0b0-4145-84af-adb317f4a82b",
+        "techStack": [
+            "AE(광고기획자)",
+            "광고마케팅",
+            "콘텐츠기획",
+            "마케팅기획",
+            "콘텐츠마케팅"
+        ],
+        "isMember": false,
+        "id": 929
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)비에이블컨설팅그룹",
+        "title": "[대기업 계열 디지털 광고대행사] 퍼포먼스 마케터 과장급",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력8년↑"
+        ],
+        "location": "서울 영등포구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-26",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55817173&location=ts&searchword=%EB%94%94%EC%A7%80%ED%84%B8+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=e6fa9e07-2e1f-49ee-b2b0-6d9a8154d124",
+        "techStack": [
+            "디지털마케팅",
+            "퍼포먼스마케팅",
+            "검색광고",
+            "광고주관리",
+            "광고캠페인"
+        ],
+        "isMember": false,
+        "id": 930
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)비에이블컨설팅그룹",
+        "title": "[대기업 계열 디지털 광고대행사] 퍼포먼스 마케터 대리 이하",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 3~7년"
+        ],
+        "location": "서울 영등포구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-26",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55817221&location=ts&searchword=%EB%94%94%EC%A7%80%ED%84%B8+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=e6fa9e07-2e1f-49ee-b2b0-6d9a8154d124",
+        "techStack": [
+            "디지털마케팅",
+            "퍼포먼스마케팅",
+            "검색광고",
+            "광고주관리",
+            "광고캠페인"
+        ],
+        "isMember": false,
+        "id": 931
+    },
+    {
+        "platform": "Saramin",
+        "company": "에이치알서비스(주)",
+        "title": "[퍼포먼스 마케팅] 광고대행사 경력 필수/디지털 광고 운영 채용",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55820597&location=ts&searchword=%EB%94%94%EC%A7%80%ED%84%B8+%EB%8C%80%ED%96%89%EC%82%AC&searchType=search&paid_fl=n&search_uuid=e6fa9e07-2e1f-49ee-b2b0-6d9a8154d124",
+        "techStack": [
+            "마케팅",
+            "퍼포먼스마케팅",
+            "KPI관리",
+            "기획",
+            "홍보"
+        ],
+        "isMember": false,
+        "id": 932
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)스킨푸드",
+        "title": "[강남/인턴] 스킨푸드퍼포먼스 마케팅파트 인턴",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55820688&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "온라인마케팅",
+            "마케팅",
+            "글로벌마케팅",
+            "디지털마케팅",
+            "인플루언서마케팅"
+        ],
+        "isMember": false,
+        "id": 933
+    },
+    {
+        "platform": "Saramin",
+        "company": "애드커넥스(주)",
+        "title": "[현대해상 계열] 애드커넥스 퍼포먼스마케팅 경력직 (과장급)",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 8~10년"
+        ],
+        "location": "서울 영등포구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-09",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55809549&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "마케팅기획",
+            "SNS마케팅",
+            "마케팅전략",
+            "마케팅",
+            "IMC"
+        ],
+        "isMember": true,
+        "id": 934
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)레진엔터테인먼트",
+        "title": "[다우키움 계열사] 숏드라마 플랫폼퍼포먼스 마케팅",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 성동구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55819316&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "퍼포먼스마케팅",
+            "마케팅전략",
+            "마케팅",
+            "글로벌마케팅",
+            "디지털마케팅"
+        ],
+        "isMember": false,
+        "id": 935
+    },
+    {
+        "platform": "Saramin",
+        "company": "애드커넥스(주)",
+        "title": "[현대해상 계열] 애드커넥스 퍼포먼스마케팅(보험 외/사원~대리)",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 1~7년"
+        ],
+        "location": "서울 영등포구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-20",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55625851&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "마케팅기획",
+            "SNS마케팅",
+            "마케팅전략",
+            "마케팅",
+            "IMC"
+        ],
+        "isMember": true,
+        "id": 936
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)엠피플",
+        "title": "사세확장 (주)엠피플퍼포먼스 마케팅(AE) 영업부분 신입채용",
+        "matchedCategories": [
+            "AE",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 구로구",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806511&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "온라인마케팅",
+            "퍼포먼스마케팅",
+            "마케팅",
+            "디지털마케팅",
+            "영업마케팅"
+        ],
+        "isMember": false,
+        "id": 937
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)디메디코리아",
+        "title": "[중견기업 계열사]퍼포먼스 마케팅경력직 채용",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 2~5년"
+        ],
+        "location": "부산 북구",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55819780&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "블로그마케팅",
+            "SNS마케팅",
+            "퍼포먼스마케팅",
+            "마케팅",
+            "콘텐츠마케팅"
+        ],
+        "isMember": false,
+        "id": 938
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)오유인터내셔널",
+        "title": "[오유인터내셔널] 화장품 / 뷰티퍼포먼스 마케팅",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 3~10년"
+        ],
+        "location": "서울 성동구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-02-08",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806913&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=4f1d18da-54fd-4f55-9da5-a95004861fdd",
+        "techStack": [
+            "SNS마케팅",
+            "퍼포먼스마케팅",
+            "마케팅전략",
+            "글로벌마케팅",
+            "인플루언서마케팅"
+        ],
+        "isMember": false,
+        "id": 939
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)제이비제이",
+        "title": "이커머스 마케팅 팀장·과장급 채용 [AI 마케팅전략]",
+        "matchedCategories": [
+            "기획/전략",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력5년↑"
+        ],
+        "location": "인천 미추홀구",
+        "salary": "5,000 만원",
+        "deadline": "2026-12-23",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55640169&location=ts&searchword=AI+%EB%A7%88%EC%BC%80%ED%8C%85&searchType=search&paid_fl=n&search_uuid=acd3f73a-04d5-4367-8d7a-c7b341c23475",
+        "techStack": [
+            "마케팅",
+            "콘텐츠마케팅",
+            "영업MD",
+            "브랜드MD",
+            "온라인MD"
+        ],
+        "isMember": false,
+        "id": 940
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)마플코퍼레이션",
+        "title": "[마플/만상사] AI 콘텐츠 그로스 마케터",
+        "matchedCategories": [
+            "AI마케터",
+            "소셜/콘텐츠"
+        ],
+        "experience": [
+            "경력1년↑"
+        ],
+        "location": "서울 성동구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55816780&location=ts&searchword=AI+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=6443e7be-05f7-4f8a-8dfb-b5b087f4a617",
+        "techStack": [
+            "콘텐츠마케팅",
+            "마케팅",
+            "쇼핑몰"
+        ],
+        "isMember": false,
+        "id": 941
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)커뮤니케이션앤컬쳐",
+        "title": "[CNC] AI 콘텐츠 마케터 채용 (슬림9/터치소울)",
+        "matchedCategories": [
+            "AI마케터",
+            "소셜/콘텐츠"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 중구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55816382&location=ts&searchword=AI+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=6443e7be-05f7-4f8a-8dfb-b5b087f4a617",
+        "techStack": [
+            "마케팅기획",
+            "마케팅전략",
+            "블로그마케팅",
+            "인플루언서마케팅",
+            "체험마케팅"
+        ],
+        "isMember": false,
+        "id": 942
+    },
+    {
+        "platform": "Saramin",
+        "company": "윈윈그로우스",
+        "title": "윈윈그로우스에서 AI를 활용한 온라인마케터를 모셔요.",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "충남 천안시 동남구",
+        "salary": "220 만원",
+        "deadline": "2026-12-25",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55817356&location=ts&searchword=AI+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=6443e7be-05f7-4f8a-8dfb-b5b087f4a617",
+        "techStack": [
+            "영업마케팅",
+            "거래처영업",
+            "쇼핑몰관리",
+            "하드웨어"
+        ],
+        "isMember": false,
+        "id": 943
+    },
+    {
+        "platform": "Saramin",
+        "company": "은진물산(주)",
+        "title": "[크래썸]AI 콘텐츠 제작에 진심인 콘텐츠 마케터 모집",
+        "matchedCategories": [
+            "AI크리에이티브",
+            "AI마케터",
+            "소셜/콘텐츠"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "경기 성남시 수정구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55819760&location=ts&searchword=AI+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=6443e7be-05f7-4f8a-8dfb-b5b087f4a617",
+        "techStack": [
+            "AMD",
+            "블로그마케팅",
+            "SNS마케팅",
+            "콘텐츠기획",
+            "온라인마케팅"
+        ],
+        "isMember": false,
+        "id": 944
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)소만사",
+        "title": "AI 기반 테스트 자동화 및 사내AX개발 엔지니어 채용",
+        "matchedCategories": [
+            "AI마케터",
+            "테크/AI"
+        ],
+        "experience": [
+            "경력2년↑"
+        ],
+        "location": "경기 성남시 수정구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55817198&location=ts&searchword=AX&searchType=search&paid_fl=n&search_uuid=87de1279-2a8e-4b0d-9116-ac2ff96b7189",
+        "techStack": [
+            "API",
+            "솔루션",
+            "스크립트",
+            "AI(인공지능)",
+            "보안"
+        ],
+        "isMember": false,
+        "id": 945
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)디엑스지",
+        "title": "AX전략·기획/시스템 운영·개발 담당 채용(팀원)",
+        "matchedCategories": [
+            "기획/전략",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 1~5년"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-19",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55618340&location=ts&searchword=AX&searchType=search&paid_fl=n&search_uuid=87de1279-2a8e-4b0d-9116-ac2ff96b7189",
+        "techStack": [
+            "총무",
+            "채용담당자",
+            "HRD",
+            "HRM",
+            "급여(Payroll)"
+        ],
+        "isMember": false,
+        "id": 946
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)언일전자",
+        "title": "[GLAMPALM]국내·해외 퍼포먼스마케터 채용",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "경기 남양주시",
+        "salary": "면접 후 결정",
+        "deadline": "2027-02-08",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55809218&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=e0c0b569-aef0-41e7-8109-efa122dab6f4",
+        "techStack": [
+            "퍼포먼스마케팅",
+            "AMD",
+            "가전제품"
+        ],
+        "isMember": false,
+        "id": 947
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)프로그레스미디어",
+        "title": "[대전]퍼포먼스 마케터AM (광고 운영 ·관리)",
+        "matchedCategories": [
+            "AE",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "대전 서구",
+        "salary": "2,760 만원",
+        "deadline": "2027-01-11",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55814979&location=ts&searchword=%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4+%EB%A7%88%EC%BC%80%ED%84%B0&searchType=search&paid_fl=n&search_uuid=e0c0b569-aef0-41e7-8109-efa122dab6f4",
+        "techStack": [
+            "광고관리",
+            "광고기획사",
+            "광고대행사",
+            "광고영업"
+        ],
+        "isMember": true,
+        "id": 948
+    },
+    {
+        "platform": "Saramin",
+        "company": "주식회사맨파워써치",
+        "title": "대기업 종합광고회사디지털광고 AD(아트디렉터) / 계약직",
+        "matchedCategories": [
+            "디자인",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 4~10년"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-26",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55820871&location=ts&searchword=%EA%B4%91%EA%B3%A0%ED%9A%8C%EC%82%AC&searchType=search&paid_fl=n&search_uuid=beead28f-586c-4af2-b57c-55bc87a25f41",
+        "techStack": [
+            "디지털마케팅",
+            "모바일마케팅",
+            "바이럴마케팅",
+            "온라인마케팅",
+            "AD(아트디렉터)"
+        ],
+        "isMember": false,
+        "id": 949
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)세리화장품",
+        "title": "화장품 제조회사 마케팅팀 컨텐츠 디자이너 채용 공고",
+        "matchedCategories": [
+            "디자인",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력5년↑"
+        ],
+        "location": "경기 부천시",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55819868&location=ts&searchword=%EB%A7%88%EC%BC%80%ED%8C%85%ED%9A%8C%EC%82%AC&searchType=search&paid_fl=n&search_uuid=7f79d98a-c573-4e46-a46f-3f79e79ef9b6",
+        "techStack": [
+            "디지털마케팅",
+            "브랜드마케팅",
+            "온라인마케팅",
+            "콘텐츠마케팅",
+            "브랜드디자인"
+        ],
+        "isMember": false,
+        "id": 950
+    },
+    {
+        "platform": "Saramin",
+        "company": "에이치알코어스",
+        "title": "TOP 화장품 회사 글로벌 마케팅 커뮤니케이션 (북미/EMEA)",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 용산구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-22",
+        "posted_date": "2026-12-07",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55776583&location=ts&searchword=%EB%A7%88%EC%BC%80%ED%8C%85%ED%9A%8C%EC%82%AC&searchType=search&paid_fl=n&search_uuid=7f79d98a-c573-4e46-a46f-3f79e79ef9b6",
+        "techStack": [
+            "마케팅기획",
+            "마케팅전략",
+            "인플루언서마케팅",
+            "콘텐츠기획",
+            "광고마케팅"
+        ],
+        "isMember": false,
+        "id": 951
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)필름뉴웨이브",
+        "title": "[필름뉴웨이브] AI영상제작PD 채용 (프리랜서 계약직 6개월)",
+        "matchedCategories": [
+            "AI크리에이티브"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 마포구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55819039&location=ts&searchword=%EC%98%81%EC%83%81%EC%A0%9C%EC%9E%91&searchType=search&paid_fl=n&search_uuid=059af7da-bbdb-42f2-af1f-ac7d60a8059f",
+        "techStack": [
+            "영상제작",
+            "영상편집",
+            "영화제작사"
+        ],
+        "isMember": false,
+        "id": 952
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)파고다아카데미",
+        "title": "[파고다]영상제작팀 실무 리더(대리급) 채용",
+        "matchedCategories": [
+            "AI크리에이티브"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 서초구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55815428&location=ts&searchword=%EC%98%81%EC%83%81%EC%A0%9C%EC%9E%91&searchType=search&paid_fl=n&search_uuid=059af7da-bbdb-42f2-af1f-ac7d60a8059f",
+        "techStack": [
+            "영상제작",
+            "영상편집",
+            "영상디자이너",
+            "촬영",
+            "영상디자인"
+        ],
+        "isMember": false,
+        "id": 953
+    },
+    {
+        "platform": "Saramin",
+        "company": "템프인(주)",
+        "title": "[강남/연봉협의/정규직] 유명기업영상제작PD 경력직",
+        "matchedCategories": [
+            "AI크리에이티브"
+        ],
+        "experience": [
+            "경력1년↑"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-18",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55606383&location=ts&searchword=%EC%98%81%EC%83%81%EC%A0%9C%EC%9E%91&searchType=search&paid_fl=n&search_uuid=059af7da-bbdb-42f2-af1f-ac7d60a8059f",
+        "techStack": [
+            "영상제작",
+            "영상편집",
+            "유튜브",
+            "영상디자이너",
+            "PD/AD/FD"
+        ],
+        "isMember": false,
+        "id": 954
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)에이피알",
+        "title": "글로벌 뷰티 상품 운영/기획 경력사원 모집",
+        "matchedCategories": [
+            "기획/전략"
+        ],
+        "experience": [
+            "경력 1~4년"
+        ],
+        "location": "서울 송파구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-08",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806645&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "상품기획",
+            "기획MD",
+            "기획",
+            "팝업스토어관리",
+            "시장조사"
+        ],
+        "isMember": false,
+        "id": 955
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)비트로",
+        "title": "[(주)비트로]2026년 글로벌사업팀 모집",
+        "matchedCategories": [
+            "기획/전략",
+            "AI크리에이티브",
+            "AI마케터",
+            "소셜/콘텐츠"
+        ],
+        "experience": [
+            "경력1년↑"
+        ],
+        "location": "서울 영등포구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-31",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806164&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "마케팅기획",
+            "행사기획",
+            "콘텐츠기획",
+            "서비스기획",
+            "기획"
+        ],
+        "isMember": false,
+        "id": 956
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)쇼와우",
+        "title": "이스포츠, e-sport, BTL 이벤트 프로젝트 매니저, 디자이너 채용",
+        "matchedCategories": [
+            "AE",
+            "디자인"
+        ],
+        "experience": [
+            "경력무관"
+        ],
+        "location": "서울 송파구",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55818225&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "마케팅기획",
+            "행사기획",
+            "서비스기획",
+            "기획"
+        ],
+        "isMember": false,
+        "id": 957
+    },
+    {
+        "platform": "Saramin",
+        "company": "SB성보",
+        "title": "[SB성보] 윤잇사업본부 F&B 브랜드 마케팅 기획자 (프로모션·이벤트·매장 마케팅) 채용",
+        "matchedCategories": [
+            "기획/전략",
+            "디자인",
+            "AI마케터"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2026-12-16",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55804066&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "마케팅기획",
+            "콘텐츠기획",
+            "프로모션기획",
+            "브랜드기획",
+            "전략기획"
+        ],
+        "isMember": false,
+        "id": 958
+    },
+    {
+        "platform": "Saramin",
+        "company": "주식회사이백프로컴퍼니",
+        "title": "[웹 디자이너 겸 퍼블리셔 채용] 화면의 힘을 믿는 분",
+        "matchedCategories": [
+            "디자인"
+        ],
+        "experience": [
+            "신입"
+        ],
+        "location": "서울 금천구",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55809140&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "웹기획",
+            "콘텐츠디자인",
+            "퍼블리셔",
+            "CSS",
+            "웹디자인"
+        ],
+        "isMember": false,
+        "id": 959
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)팬딩",
+        "title": "서브컬처 IP 비주얼 디자이너",
+        "matchedCategories": [
+            "디자인"
+        ],
+        "experience": [
+            "경력3년↑"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-08",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55804793&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "콘텐츠기획",
+            "시각디자인",
+            "CD(크리에이티브디렉터)",
+            "공간디자인",
+            "그래픽디자인"
+        ],
+        "isMember": false,
+        "id": 960
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)신세계인터내셔날",
+        "title": "[신세계인터내셔날] 자사 코스메틱브랜드 VMD 정규직 구인",
+        "matchedCategories": [],
+        "experience": [
+            "경력 4~8년"
+        ],
+        "location": "서울 중구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-01-10",
+        "posted_date": "2026-12-11",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55816627&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "VMD",
+            "화장품",
+            "뷰티"
+        ],
+        "isMember": false,
+        "id": 961
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)LF",
+        "title": "[LF] 여성컨템/수입 브랜드마케팅",
+        "matchedCategories": [
+            "AI마케터"
+        ],
+        "experience": [
+            "경력 8~10년"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "2027-02-08",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55806809&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "마케팅",
+            "브랜드마케팅",
+            "글로벌마케팅",
+            "의류·의상"
+        ],
+        "isMember": false,
+        "id": 962
+    },
+    {
+        "platform": "Saramin",
+        "company": "(주)에프앤코",
+        "title": "VMD (채용전환형 인턴)",
+        "matchedCategories": [],
+        "experience": [
+            "신입"
+        ],
+        "location": "서울 강남구",
+        "salary": "면접 후 결정",
+        "deadline": "상시채용",
+        "posted_date": "2026-12-10",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=search&rec_idx=55809300&location=ts&searchword=%ED%8C%9D%EC%97%85+%EA%B8%B0%ED%9A%8D&searchType=search&paid_fl=n&search_uuid=5957d33b-04ac-4554-a3df-78d7f2989b91",
+        "techStack": [
+            "VMD",
+            "화장품",
+            "뷰티"
+        ],
+        "isMember": false,
+        "id": 963
     }
 ]
