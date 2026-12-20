@@ -1,6 +1,69 @@
 let ALL_JOBS = []; // Data from jobs.json will be stored here
 let KODA_MEMBERS = []; // Data from members.json will be stored here
 
+// 회원사 판정은 부분 일치가 아니라 정규화한 회사명의 정확 일치로 한다.
+// (예: '유메타랩'·'메타써치'는 회원사 '메타'와 다르고, '제이숲'은 회원사 '숲'과 다르다.)
+// 공백·법인 표기·괄호 병기·영문 표기 같은 표기 차이만 흡수한다.
+const MEMBER_NAME_ALIASES = {
+    '아드리엘': ['Adriel'],
+    '메타': ['Meta'],
+    '숲': ['SOOP'],
+    '틱톡': ['TikTok'],
+    '네이버': ['Naver'],
+    '카카오': ['Kakao'],
+    '카페24': ['Cafe24'],
+    // 그룹명이 앞에 붙은 표기 (같은 회사의 다른 표기)
+    '메조미디어': ['씨제이메조미디어', 'CJ메조미디어'],
+    '나스미디어': ['케이티나스미디어', 'KT나스미디어'],
+    '구글코리아': ['Google Korea'],
+    '크리테오코리아': ['Criteo Korea'],
+    '엑솔라코리아': ['Xsolla Korea'],
+    '게티이미지코리아': ['Getty Images Korea'],
+    '젤리피쉬코리아': ['Jellyfish Korea'],
+    '닐슨미디어코리아': ['Nielsen Korea', 'Nielsen Media Korea']
+};
+
+function normalizeCompanyName(name) {
+    if (!name) return '';
+    let text = String(name).toLowerCase().trim();
+    // 법인 표기 제거: 주식회사·(주)·㈜·유한회사·(유)·사단법인 등
+    text = text.replace(/주식회사|유한회사|사단법인|재단법인|합자회사|합명회사/g, ' ');
+    text = text.replace(/[（(]\s*(주|유|사|재)\s*[)）]/g, ' ');
+    text = text.replace(/㈜|㈔|㈖/g, ' ');
+    const corpTokens = ['inc', 'llc', 'ltd', 'corp', 'corporation', 'company', 'co'];
+    return text
+        .split(/[^a-z0-9가-힣]+/)
+        .filter(Boolean)
+        .filter(token => !corpTokens.includes(token))
+        .join('');
+}
+
+const memberKeysCache = new Map();
+function getMemberNameKeys(member) {
+    if (memberKeysCache.has(member)) return memberKeysCache.get(member);
+    const variants = new Set([member]);
+    const paren = String(member).match(/^(.*?)[（(]([^)）]*)[)）]\s*$/);
+    if (paren) {
+        variants.add(paren[1]);
+        // '(활동중단)' 같은 상태 표기는 회사명 별칭이 아니다.
+        if (!/활동중단|휴업|폐업/.test(paren[2])) variants.add(paren[2]);
+        variants.add(String(member).replace(/[()（）]/g, ''));
+    }
+    (MEMBER_NAME_ALIASES[member] || []).forEach(alias => variants.add(alias));
+    const keys = new Set([...variants].map(normalizeCompanyName).filter(Boolean));
+    memberKeysCache.set(member, keys);
+    return keys;
+}
+
+function companyMatchesMember(company, member) {
+    const key = normalizeCompanyName(company);
+    return !!key && getMemberNameKeys(member).has(key);
+}
+
+function isMemberCompany(company) {
+    return KODA_MEMBERS.some(member => companyMatchesMember(company, member));
+}
+
 // 1. 직무 분류 엔진 설정 (컬러 매핑 포함)
 //    탭 순서와 동일하게 정의한다: AE · 기획/전략 · AI크리에이티브 · 디자인 · AI마케터 · 소셜/콘텐츠 · 테크/AI
 const JOB_CATEGORIES = {
@@ -173,6 +236,14 @@ const detailModal = document.getElementById('detailModal');
 const closeModal = document.getElementById('closeModal');
 const modalBody = document.getElementById('modalBody');
 const memberTableBody = document.getElementById('memberTableBody');
+let showAllMembers = false;
+const memberListToggle = document.getElementById('memberListToggle');
+if (memberListToggle) {
+    memberListToggle.addEventListener('click', () => {
+        showAllMembers = !showAllMembers;
+        renderTable();
+    });
+}
 
 // Filters
 const searchInput = document.getElementById('searchInput');
@@ -249,9 +320,7 @@ async function loadData() {
             return {
                 ...job,
                 posted_date: job.posted_date || todayStr,
-                isMember: KODA_MEMBERS.some(member => 
-                    job.company.includes(member) || member.includes(job.company)
-                ),
+                isMember: isMemberCompany(job.company),
                 matchedCategories: matchCategories(job.title, job.techStack)
             };
         });
@@ -379,10 +448,8 @@ function renderTable() {
     
     // 회원사별 정보 가공
     const memberData = uniqueMembers.map(company => {
-        // 해당 회원사의 공고 찾기 (회사명이 포함되거나 포함된 경우)
-        const companyJobs = ALL_JOBS.filter(job => 
-            job.company.includes(company) || company.includes(job.company)
-        );
+        // 해당 회원사의 공고 찾기 (정규화한 회사명의 정확 일치)
+        const companyJobs = ALL_JOBS.filter(job => companyMatchesMember(job.company, company));
         
         // 마감되지 않은 공고만 필터링
         const activeJobs = companyJobs.filter(job => {
@@ -428,22 +495,49 @@ function renderTable() {
         return a.name.localeCompare(b.name, 'ko');
     });
 
-    memberData.forEach((member, index) => {
+    // 구인 중인 회원사를 전면에 두고, 진행 중인 공고가 없는 회원사는
+    // '공고 없음'으로 줄세우지 않는다. 전체 명단은 버튼으로 펼쳐 볼 수 있다.
+    const hiringMembers = memberData.filter(member => member.jobCount > 0);
+    const hiringJobCount = hiringMembers.reduce((sum, member) => sum + member.jobCount, 0);
+    const summaryEl = document.getElementById('memberHiringSummary');
+    if (summaryEl) {
+        summaryEl.textContent = hiringMembers.length
+            ? `현재 ${hiringMembers.length}개 회원사에서 ${hiringJobCount}건의 채용 공고가 진행 중입니다. 채용 시점에 따라 공고는 달라질 수 있습니다.`
+            : '현재 진행 중인 회원사 채용 공고가 없습니다. 채용 시점에 따라 공고는 달라질 수 있습니다.';
+    }
+    const toggleEl = document.getElementById('memberListToggle');
+    if (toggleEl) {
+        toggleEl.textContent = showAllMembers ? '구인 중인 회원사만 보기' : '전체 회원사 보기';
+    }
+
+    const visibleMembers = showAllMembers ? memberData : hiringMembers;
+    if (!visibleMembers.length) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="5" style="text-align:center; color:var(--text-muted);">현재 진행 중인 회원사 채용 공고가 없습니다.</td>`;
+        memberTableBody.appendChild(tr);
+        return;
+    }
+
+    visibleMembers.forEach((member, index) => {
         const tr = document.createElement('tr');
         const isHiring = member.jobCount > 0;
-        
-        let statusHtml = isHiring 
-            ? `<span class="status-hiring">구인 중</span>` 
-            : `<span class="status-none">공고 없음</span>`;
-        
-        let actionHtml = isHiring 
-            ? `<button class="action-btn" onclick="filterByCompany('${member.name}')">공고 보기</button>` 
-            : `<span style="color:#CBD5E1">-</span>`;
-        
+
+        let statusHtml = isHiring
+            ? `<span class="status-hiring">구인 중</span>`
+            : `<span class="status-none">—</span>`;
+
+        let actionHtml = isHiring
+            ? `<button class="action-btn" onclick="filterByCompany('${member.name}')">공고 보기</button>`
+            : `<span style="color:#CBD5E1">—</span>`;
+
+        const countHtml = isHiring
+            ? `${member.jobCount}건 <span style="font-size:0.8rem; color:var(--text-muted);">(${member.hiringCount}명)</span>`
+            : `<span style="color:var(--text-muted);">—</span>`;
+
         tr.innerHTML = `
             <td>${index + 1}</td>
             <td style="font-weight: 700;">${member.name}</td>
-            <td>${member.jobCount}건 <span style="font-size:0.8rem; color:var(--text-muted);">(${member.hiringCount}명)</span></td>
+            <td>${countHtml}</td>
             <td>${statusHtml}</td>
             <td>${actionHtml}</td>
         `;
@@ -521,13 +615,13 @@ function renderStatsView() {
     if (topJobCard) topJobCard.style.display = topJob ? '' : 'none';
     if (topJob) document.getElementById('mostDemandedJob').textContent = topJob;
 
-    // KODA 회원사 비중
+    // KODA 회원사 공고 안내: 전체 대비 비중(%)을 전면에 내세우지 않고,
+    // 회원사 공고 건수와 우선 소개 방식을 함께 알린다.
     const kodaJobs = ALL_JOBS.filter(j => j.isMember);
-    const kodaShare = Math.round((kodaJobs.length / ALL_JOBS.length) * 100);
     if (shareEl) {
         shareEl.style.display = kodaJobs.length ? '' : 'none';
         if (kodaJobs.length) {
-            shareEl.textContent = `수집된 광고 채용 공고 중 KODA 회원사 공고가 약 ${kodaShare}%를 차지합니다.`;
+            shareEl.textContent = `KODA 회원사 공고 ${kodaJobs.length}건이 인증 배지와 함께 우선 소개되고 있습니다.`;
         }
     }
 
@@ -709,10 +803,16 @@ function applyFilters() {
     const today = new Date();
 
     let filtered = ALL_JOBS.filter(job => {
-        // 검색어: 제목, 회사명, 그리고 매칭된 직무 카테고리 포함 확인
-        const matchesSearch = job.title.toLowerCase().includes(searchTerm) || 
+        // 검색어: 제목, 회사명, 그리고 매칭된 직무 카테고리 포함 확인.
+        // 회원사명으로 검색한 경우(구인현황 '공고 보기')에는 영문·괄호 병기 등
+        // 표기가 다른 실제 공고도 함께 찾는다.
+        const searchMember = searchTerm.trim()
+            ? KODA_MEMBERS.find(member => normalizeCompanyName(member) === normalizeCompanyName(searchTerm))
+            : null;
+        const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
                               job.company.toLowerCase().includes(searchTerm) ||
-                              job.matchedCategories.some(cat => cat.toLowerCase().includes(searchTerm));
+                              job.matchedCategories.some(cat => cat.toLowerCase().includes(searchTerm)) ||
+                              (!!searchMember && companyMatchesMember(job.company, searchMember));
                               
         let matchesExp = checkedExps.length === 0 || job.experience.some(exp => checkedExps.includes(exp));
         let matchesLoc = !selectedLocation || job.location.includes(selectedLocation);
