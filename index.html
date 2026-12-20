@@ -76,15 +76,15 @@
             <section class="stats-dashboard" id="statsDashboard">
                 <div class="stat-card">
                     <div class="stat-label">총 채용 공고</div>
-                    <div class="stat-value" id="statTotalJobs">0건</div>
+                    <div class="stat-value" id="statTotalJobs">1164건</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">인기 직무</div>
-                    <div class="stat-value" id="statTopCategory">-</div>
+                    <div class="stat-value" id="statTopCategory">AI마케터</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">주요 채용 기업</div>
-                    <div class="stat-value" id="statTopCompanies">-</div>
+                    <div class="stat-value" id="statTopCompanies">주식회사맨파워써치, 매드업, (주)피너클써치</div>
                 </div>
             </section>
 
@@ -104,7 +104,7 @@
 
             <div class="feed-header">
                 <div class="feed-info">
-                    <span class="result-count">현재 공고 총 <span id="count">0</span>건</span>
+                    <span class="result-count">현재 공고 총 <span id="count">1164</span>건</span>
                     <label class="toggle-expired">
                         <input type="checkbox" id="showExpiredToggle" checked> 마감된 공고 포함
                     </label>
@@ -149,23 +149,23 @@
         <div class="stats-dashboard-premium">
             <div class="stats-hero">
                 <h1 class="hero-title">광고업계 채용 통계 리포트</h1>
-                <p id="kodaShareText" class="hero-subtitle">KODA 회원사가 국내 광고 채용 시장의 00%를 선도하고 있습니다.</p>
+                <p id="kodaShareText" class="hero-subtitle">수집된 광고 채용 공고 중 KODA 회원사 공고가 약 10%를 차지합니다.</p>
             </div>
 
-            <div class="stats-summary-grid">
-                <div class="summary-card">
+            <div class="stats-summary-grid" id="statsSummaryGrid">
+                <div class="summary-card" id="cardThisMonth">
                     <div class="sum-label">이번 달 신규 공고</div>
-                    <div class="sum-value" id="thisMonthJobs">0건</div>
-                    <div class="sum-trend" id="monthTrend">전월 대비 --%</div>
+                    <div class="sum-value" id="thisMonthJobs">571건 (572명)</div>
+                    <div class="sum-trend" id="monthTrend">전월 대비 +11%</div>
                 </div>
-                <div class="summary-card">
+                <div class="summary-card" id="cardActiveCompanies">
                     <div class="sum-label">활발히 채용 중인 기업</div>
-                    <div class="sum-value" id="activeCompanyCount">0개사</div>
+                    <div class="sum-value" id="activeCompanyCount">558개사</div>
                     <div class="sum-trend">현재 기준</div>
                 </div>
-                <div class="summary-card">
+                <div class="summary-card" id="cardTopJob">
                     <div class="sum-label">가장 수요 높은 직무</div>
-                    <div class="sum-value" id="mostDemandedJob">-</div>
+                    <div class="sum-value" id="mostDemandedJob">AI마케터</div>
                     <div class="sum-trend" id="jobTrend">최근 30일 기준</div>
                 </div>
             </div>

@@ -262,6 +262,10 @@ async function loadData() {
     } catch (error) {
         console.error('데이터 로딩 에러:', error);
         jobListEl.innerHTML = `<div style="text-align:center; padding: 3rem; color: #718096;">데이터를 불러올 수 없습니다.</div>`;
+        // 실제 숫자를 알 수 없으면 0건·- 같은 빈 통계를 보여주지 않는다.
+        const dash = document.getElementById('statsDashboard');
+        if (dash) dash.style.display = 'none';
+        renderStatsView();
     }
 }
 
@@ -454,6 +458,15 @@ function renderStatsView() {
     const statsContainer = document.getElementById('statsView');
     if (!statsContainer) return;
 
+    const shareEl = document.getElementById('kodaShareText');
+    const summaryGrid = document.getElementById('statsSummaryGrid');
+    if (!ALL_JOBS.length) {
+        if (shareEl) shareEl.style.display = 'none';
+        if (summaryGrid) summaryGrid.style.display = 'none';
+        return;
+    }
+    if (summaryGrid) summaryGrid.style.display = '';
+
     const today = new Date();
     const sixMonthsAgo = new Date();
     sixMonthsAgo.setMonth(today.getMonth() - 6);
@@ -478,16 +491,16 @@ function renderStatsView() {
     });
     
     // 증감률 계산
-    const trendPercent = jobsLastMonth.length === 0 ? 100 : Math.round(((jobsThisMonth.length - jobsLastMonth.length) / jobsLastMonth.length) * 100);
-    const trendText = trendPercent >= 0 ? `+${trendPercent}%` : `${trendPercent}%`;
-    const trendColor = trendPercent >= 0 ? '#10B981' : '#EF4444';
+    const trendPercent = jobsLastMonth.length === 0 ? null : Math.round(((jobsThisMonth.length - jobsLastMonth.length) / jobsLastMonth.length) * 100);
+    const trendText = trendPercent === null ? null : (trendPercent >= 0 ? `+${trendPercent}%` : `${trendPercent}%`);
+    const trendColor = (trendPercent === null || trendPercent >= 0) ? '#10B981' : '#EF4444';
 
     // 채용 인원 추산 합계 (이번 달)
     const thisMonthHiring = jobsThisMonth.reduce((acc, j) => acc + ((j.title.includes('0명') || j.title.includes('○명')) ? 1.5 : 1.0), 0);
 
     document.getElementById('thisMonthJobs').textContent = `${jobsThisMonth.length}건 (${Math.floor(thisMonthHiring)}명)`;
     const monthTrendEl = document.getElementById('monthTrend');
-    monthTrendEl.textContent = `전월 대비 ${trendText}`;
+    monthTrendEl.textContent = trendText === null ? '전월 공고 없음' : `전월 대비 ${trendText}`;
     monthTrendEl.style.color = trendColor;
 
     const activeCompanies = new Set(ALL_JOBS.filter(j => getDaysLeft(j.deadline) !== '마감').map(j => j.company));
@@ -503,13 +516,20 @@ function renderStatsView() {
     }).forEach(j => {
         j.matchedCategories.forEach(c => catCounts[c] = (catCounts[c] || 0) + 1);
     });
-    const topJob = Object.keys(catCounts).sort((a,b) => catCounts[b] - catCounts[a])[0] || "-";
-    document.getElementById('mostDemandedJob').textContent = topJob;
+    const topJob = Object.keys(catCounts).sort((a,b) => catCounts[b] - catCounts[a])[0] || null;
+    const topJobCard = document.getElementById('cardTopJob');
+    if (topJobCard) topJobCard.style.display = topJob ? '' : 'none';
+    if (topJob) document.getElementById('mostDemandedJob').textContent = topJob;
 
     // KODA 회원사 비중
     const kodaJobs = ALL_JOBS.filter(j => j.isMember);
-    const kodaShare = Math.round((kodaJobs.length / ALL_JOBS.length) * 100) || 0;
-    document.getElementById('kodaShareText').textContent = `KODA 회원사가 국내 광고 채용 시장의 약 ${kodaShare}%를 선도하고 있습니다.`;
+    const kodaShare = Math.round((kodaJobs.length / ALL_JOBS.length) * 100);
+    if (shareEl) {
+        shareEl.style.display = kodaJobs.length ? '' : 'none';
+        if (kodaJobs.length) {
+            shareEl.textContent = `수집된 광고 채용 공고 중 KODA 회원사 공고가 약 ${kodaShare}%를 차지합니다.`;
+        }
+    }
 
     // 2. 월별 추이 차트 데이터 (최근 12개월)
     const monthsLabels = [];
@@ -531,6 +551,7 @@ function renderStatsView() {
         compsData.push(new Set(monthlyJobs.map(j => j.company)).size);
     }
 
+    if (typeof Chart !== 'undefined') {
     if (monthlyTrendChart) monthlyTrendChart.destroy();
     const ctxTrend = document.getElementById('monthlyTrendChart').getContext('2d');
     monthlyTrendChart = new Chart(ctxTrend, {
@@ -586,6 +607,8 @@ function renderStatsView() {
             plugins: { legend: { position: 'bottom' } }
         }
     });
+
+    }
 
     // 4. 기업별 순위 테이블 (최근 6개월)
     const rankingBody = document.getElementById('companyRankingBody');
