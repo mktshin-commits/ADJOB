@@ -1047,5 +1047,18 @@ if(window.matchMedia){
  document.querySelectorAll('.brand-row,.logo-row,.header-top,.title-row,.brand-top,.top-actions').forEach(function(e){if(!e.textContent.trim()&&!e.querySelector('a,button,img'))e.style.display='none';});
 })();
 </script>
+<!-- unified-head-row v2 -->
+<style>
+.unified-head-row{width:100%;box-sizing:border-box}
+.unified-head-row>h1{white-space:normal!important;word-break:keep-all;overflow-wrap:break-word}
+.unified-head-row .home-btn,.unified-head-row .hub-btn{width:44px;height:44px;min-height:44px;border-radius:50%!important;color:#ff7a1a!important;background:rgba(255,122,26,.14)!important;border:1px solid rgba(255,122,26,.45)!important}
+.unified-head-row .home-btn svg,.unified-head-row .hub-btn svg{stroke:#ff7a1a!important}
+.unified-head-row .uhr-logo{margin-left:auto}
+.head-main{flex:1 1 100%;width:100%;min-width:0}
+.head-in>.unified-head-row{grid-column:1/-1}
+.top-in>.unified-head-row{flex:1 1 auto;min-width:0}
+.top>div:first-child{flex:1 1 auto;min-width:0}
+@media(max-width:640px){.unified-head-row .home-btn,.unified-head-row .hub-btn{width:40px;height:40px;min-height:40px}}
+</style>
 </body>
 </html>
