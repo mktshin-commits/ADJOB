@@ -30,6 +30,16 @@
   nav.main-nav a,nav.main-menu a{flex:0 0 auto}
 }
 </style>
+<style id="body-width-unify">
+/* 본문 너비 통일: 메뉴와 같은 최대 1120px, 좌우 여백 20px(모바일 16px) */
+.view-section{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.top-nav{padding-left:max(20px,calc(50% - 540px));padding-right:max(20px,calc(50% - 540px))}
+@media (max-width:640px){
+  .view-section{padding-left:16px;padding-right:16px}
+  .top-nav{padding-left:16px;padding-right:16px}
+  nav.koda-main-menu{padding-left:16px;padding-right:16px}
+}
+</style>
 </head>
 <body>
 <nav class="koda-main-menu" aria-label="현황판 메인 메뉴"><a href="/dashboard/" target="_self">현황판</a><a href="/dashboard/newsroom/" target="_self">뉴스룸</a><a href="/dashboard/market/" target="_self">시장</a><a href="/dashboard/policy/" target="_self">정책</a><a href="/dashboard/events/" target="_self">행사</a><a href="/" target="_self" class="active" aria-current="page">애드잡</a><a href="/dashboard/glossary/" target="_self">용어</a><a href="/dashboard/public-data/" target="_self">공공자료</a><a href="/dashboard/ad-data/" target="_self">광고자료</a><a href="/dashboard/members/" target="_self">회원사</a></nav>
