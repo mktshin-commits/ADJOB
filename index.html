@@ -254,5 +254,26 @@
     </div>
 
     <script src="script.js"></script>
+
+<!-- unified-head-row adjob v1 -->
+<style>
+.top-nav .uhr-logo{margin-left:auto;flex:none;display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:7px 12px;line-height:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.top-nav .uhr-logo img{height:32px!important;width:auto!important;display:block}
+@media(max-width:640px){.top-nav .uhr-logo img{height:24px!important}}
+</style>
+<script>
+(function(){
+ var nav=document.querySelector('.top-nav');if(!nav||nav.querySelector('.uhr-logo'))return;
+ var logoBox=nav.querySelector('.logo');var img=logoBox?logoBox.querySelector('img'):null;
+ var home=logoBox?logoBox.querySelector('a'):null;if(!img||!home)return;
+ var title=document.createElement('div');title.className='logo';
+ title.innerHTML='AdJob <span>Curation</span>';
+ var logoLink=document.createElement('a');logoLink.className='uhr-logo';logoLink.href='/dashboard/join/';logoLink.setAttribute('aria-label','협회가입안내 열기');logoLink.appendChild(img);
+ nav.insertBefore(home,nav.firstChild);
+ nav.insertBefore(title,home.nextSibling);
+ logoBox.remove();
+ nav.appendChild(logoLink);
+})();
+</script>
 </body>
 </html>

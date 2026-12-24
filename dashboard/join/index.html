@@ -938,5 +938,36 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
 <script src="./join-pdf-5.js"></script>
 <script src="./join-pdf-6.js"></script>
 <script>document.getElementById("joinPdfBtn").href="data:application/octet-stream;base64,"+window.__joinPdf;</script>
+
+<!-- unified-head-row v1 -->
+<style>
+.unified-head-row{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px}
+.unified-head-row>h1{flex:1 1 auto;min-width:0;margin:0!important;font-size:clamp(24px,4vw,44px)!important;line-height:1.15}
+.unified-head-row .uhr-logo{margin-left:auto;flex:none;display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:7px 12px;line-height:0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.unified-head-row .uhr-logo img{height:32px!important;width:auto!important;max-width:34vw;object-fit:contain;display:block}
+.unified-head-row .home-btn,.unified-head-row .hub-btn{flex:none}
+.unified-head-row #shareBtn,.unified-head-row .share,.unified-head-row .share-btn,.unified-head-row .help-btn{flex:none;position:static!important;margin:0}
+@media(max-width:640px){.unified-head-row{gap:10px}.unified-head-row>h1{font-size:clamp(19px,5.6vw,28px)!important}.unified-head-row .uhr-logo{padding:5px 8px}.unified-head-row .uhr-logo img{height:24px!important;max-width:30vw}}
+</style>
+<script>
+(function(){
+ var logo=document.querySelector('a.logo-chip,a.logo-plate,.logo-plate,a.brand-logo,a.assoc-logo,a.brand-logo-link');
+ var home=document.querySelector('a.home-btn,a.hub-btn');
+ var h1=document.querySelector('h1');
+ if(!logo||!home||!h1||document.querySelector('.unified-head-row'))return;
+ var share=document.querySelector('#shareBtn');
+ var help=document.querySelector('.help-btn');
+ var anchor=logo.closest('.brand-row,.logo-row,.header-top,.titlebar,.brand-top,.brand')||logo;
+ if(anchor.classList&&anchor.classList.contains('brand-top'))anchor=anchor.closest('.brand')||anchor;
+ var row=document.createElement('div');row.className='unified-head-row';
+ anchor.parentNode.insertBefore(row,anchor);
+ logo.classList.add('uhr-logo');
+ row.appendChild(home);row.appendChild(h1);
+ if(help)row.appendChild(help);
+ if(share)row.appendChild(share);
+ row.appendChild(logo);
+ document.querySelectorAll('.brand-row,.logo-row,.header-top,.title-row,.brand-top,.top-actions').forEach(function(e){if(!e.textContent.trim()&&!e.querySelector('a,button,img'))e.style.display='none';});
+})();
+</script>
 </body>
 </html>
