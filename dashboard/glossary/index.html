@@ -378,7 +378,6 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
       </div>
       <div>
         <h1>AI광고마케팅 용어집</h1>
-        <p>디지털광고마케팅 현장의 언어를 정리한 전문 용어 사전</p>
       </div>
     </div>
     <div class="top-actions">
@@ -1208,5 +1207,12 @@ render();
  document.querySelectorAll('.brand-row,.logo-row,.header-top,.title-row,.brand-top,.top-actions').forEach(function(e){if(!e.textContent.trim()&&!e.querySelector('a,button,img'))e.style.display='none';});
 })();
 </script>
+<style id="glossary-head-fix">
+/* 용어집 머리 수정: 로고 칩 이중 적용 제거, 현황판 로고 크기 기준 */
+.unified-head-row .uhr-logo{padding:7px 12px}
+.unified-head-row .uhr-logo img.brand-logo{padding:0;background:transparent;box-shadow:none;border-radius:0;height:32px!important}
+@media(max-width:640px){.unified-head-row .uhr-logo{padding:5px 8px}.unified-head-row .uhr-logo img.brand-logo{height:24px!important}}
+</style>
+<script>if(document.querySelector('.unified-head-row')){var e=document.querySelector('.brand');if(e)e.style.display='none';}</script>
 </body>
 </html>

@@ -1674,5 +1674,12 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
  document.querySelectorAll('.brand-row,.logo-row,.header-top,.title-row,.brand-top,.top-actions').forEach(function(e){if(!e.textContent.trim()&&!e.querySelector('a,button,img'))e.style.display='none';});
 })();
 </script>
+<style id="members-titlebar-fix">
+/* 회원사 지도 제목 바 원래 스타일 복원: 어두운 바 안에 홈·제목·공유·로고 */
+.unified-head-row{margin:0;border:1px solid var(--border);border-radius:16px;background:color-mix(in srgb,var(--surface) 94%,transparent);padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:blur(6px);box-sizing:border-box}
+.unified-head-row>h1{font-size:20px!important;line-height:1.25;color:#f4f8ff;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.unified-head-row{padding:8px 10px;gap:8px}.unified-head-row>h1{font-size:17px!important}}
+</style>
+<script>if(document.querySelector('.unified-head-row')){var e=document.querySelector('.titlebar');if(e)e.style.display='none';}</script>
 </body>
 </html>
