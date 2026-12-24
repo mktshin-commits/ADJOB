@@ -309,6 +309,36 @@
   nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner,nav.koda-main-menu{padding-left:16px;padding-right:16px}
 }
 </style>
+<style id="mail-pick">
+/* 선택한 뉴스 이메일로 보내기 */
+.art-wrap{display:flex;align-items:stretch;gap:8px}
+.art-wrap .art{flex:1;min-width:0}
+.pick{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;width:44px;padding-top:14px;border:1px solid var(--line);border-radius:15px;background:rgba(13,36,68,.65);cursor:pointer}
+.pick:hover{border-color:rgba(255,122,26,.55)}
+.pick input{width:22px;height:22px;margin:0;accent-color:#ff7a1a;cursor:pointer}
+.pick:has(input:checked){border-color:rgba(255,122,26,.8);background:var(--orange-soft)}
+.hot-wrap{display:flex;align-items:stretch;gap:8px}
+.hot-wrap .hot-card{flex:1;min-width:0}
+.hot-wrap .pick{padding-top:20px;border-radius:var(--radius)}
+.mailbar{position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(7,20,38,.97);border-top:1px solid var(--line-strong);box-shadow:0 -10px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mailbar-inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px}
+.mailbar .count{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--muted);word-break:keep-all}
+.mailbar .count b{color:var(--orange);font-variant-numeric:tabular-nums}
+.mailbar button{flex:0 0 auto;border-radius:12px;font-size:15px;font-weight:800;min-height:48px;padding:0 18px}
+.mailbar .clear-btn{border:1px solid var(--line-strong);background:transparent;color:var(--muted)}
+.mailbar .clear-btn:disabled{opacity:.4;cursor:default}
+.mailbar .send-btn{border:0;background:var(--orange);color:#1a0e02}
+.mailbar .send-btn:hover:not(:disabled){background:#ff8c3d}
+.mailbar .send-btn:disabled{background:#2e2f3f;color:var(--muted2);cursor:default}
+.mailbar button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{padding-bottom:110px}
+@media (max-width:640px){
+  .mailbar-inner{padding:10px 16px;gap:8px}
+  .mailbar .count{font-size:13px}
+  .mailbar button{padding:0 13px;font-size:14px}
+  .pick{width:40px}
+}
+</style>
 </head>
 <body>
 <nav class="main-nav" aria-label="메인 메뉴">
@@ -393,6 +423,13 @@
     <span id="footRange"></span> 2025년 이후 기사만 수록하며, 새 호가 발간되면 이곳에 함께 쌓입니다.<br />
     회원사 소식·자료 제보: <a href="mailto:koda@kodaa.or.kr" target="_top" style="color:var(--orange);font-weight:700">koda@kodaa.or.kr</a> · 회사 제공 자료는 제공 회사를 밝혀 표기하며, 협회 공식 자료가 아닙니다.
   </footer>
+</div>
+<div class="mailbar" id="mailBar">
+  <div class="mailbar-inner">
+    <span class="count" id="mailCount">기사를 선택하면 이메일로 보낼 수 있습니다</span>
+    <button type="button" class="clear-btn" id="mailClear" disabled>선택 해제</button>
+    <button type="button" class="send-btn" id="mailSend" disabled>선택한 뉴스 이메일로 보내기</button>
+  </div>
 </div>
 
 <script>
@@ -506,6 +543,58 @@ function hotIndexForToday(){
   return ((HOT.length-1+diff)%HOT.length+HOT.length)%HOT.length;
 }
 var hotIdx=hotIndexForToday();
+/* 선택한 뉴스 이메일로 보내기 — 서버 없이 메일 앱(mailto)으로 엽니다. */
+var picked = {};      /* key -> {title, source, date, url} */
+var pickRegistry = {}; /* 렌더링된 체크박스 id -> 기사 정보 */
+var pickSeq = 0;
+function pickKey(info){ return info.url + "|" + info.title; }
+function pickHtml(info){
+  var id = "p" + (++pickSeq);
+  pickRegistry[id] = info;
+  var checked = picked[pickKey(info)] ? " checked" : "";
+  return '<label class="pick" title="이메일로 보낼 기사로 선택"><input type="checkbox" class="pick-input" data-pick="'+id+'"'+checked+' aria-label="선택: '+esc(info.title)+'" /></label>';
+}
+function updateMailBar(){
+  var n = Object.keys(picked).length;
+  var count = document.getElementById("mailCount");
+  var send = document.getElementById("mailSend");
+  var clear = document.getElementById("mailClear");
+  if(!count || !send || !clear) return;
+  count.innerHTML = n ? '선택한 뉴스 <b>'+n+'건</b>' : '기사를 선택하면 이메일로 보낼 수 있습니다';
+  send.disabled = !n;
+  clear.disabled = !n;
+}
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if(!t || !t.classList || !t.classList.contains("pick-input")) return;
+  var info = pickRegistry[t.getAttribute("data-pick")];
+  if(!info) return;
+  if(t.checked) picked[pickKey(info)] = info;
+  else delete picked[pickKey(info)];
+  updateMailBar();
+});
+document.getElementById("mailClear").addEventListener("click", function(){
+  picked = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".pick-input"), function(c){ c.checked = false; });
+  updateMailBar();
+});
+document.getElementById("mailSend").addEventListener("click", function(){
+  var list = Object.keys(picked).map(function(k){ return picked[k]; });
+  if(!list.length) return;
+  var subject = "KODA 뉴스룸 - 선택한 뉴스 " + list.length + "건";
+  var full = list.map(function(a,i){
+    return (i+1) + ". " + a.title + "\n   " + a.source + " · " + a.date + "\n   " + a.url;
+  }).join("\n\n");
+  var body = "KODA 뉴스룸에서 선택한 뉴스입니다.\n\n" + full + "\n";
+  var href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  if(href.length > 1900){
+    /* 메일 앱 길이 제한을 넘으면 제목·링크만 넣습니다. */
+    var compact = list.map(function(a,i){ return (i+1) + ". " + a.title + "\n   " + a.url; }).join("\n\n");
+    href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(compact + "\n");
+  }
+  window.location.href = href;
+});
+
 function renderHot(){
   var el=document.getElementById("hot");
   if(!el||!HOT.length)return;
@@ -519,11 +608,12 @@ function renderHot(){
   }
   el.innerHTML='<div class="hot-head"><h2>최근 3일 <span class="accent">핫뉴스</span></h2>'
     + '<span class="range">'+fmtShort(HOT[0].date)+' – '+fmtShort(HOT[HOT.length-1].date)+'</span></div>'
+    + '<div class="hot-wrap">' + pickHtml({title:h.title, source:h.source, date:fmtDate(h.date), url:h.url})
     + '<a class="hot-card" href="'+esc(h.url)+'" target="_top">'
     + '<span class="hot-meta"><span class="day">'+fmtShort(h.date)+'</span><span>출처 · '+esc(h.source)+'</span></span>'
     + '<span class="hot-title" style="display:block">'+esc(h.title)+'</span>'
     + (h.summary ? '<span class="hot-sum" style="display:block">'+esc(h.summary)+'</span>' : '')
-    + '<span class="hot-more" style="display:block">원문 보기 →</span></a>'
+    + '<span class="hot-more" style="display:block">원문 보기 →</span></a></div>'
     + '<div class="hot-days" role="group" aria-label="날짜별 핫뉴스 선택">'+days+'</div>';
   Array.prototype.forEach.call(el.querySelectorAll("[data-hot]"),function(b){
     b.addEventListener("click",function(){hotIdx=Number(b.getAttribute("data-hot"));renderHot();});
@@ -539,13 +629,15 @@ function highlight(title,q){
 }
 
 function artHtml(a, issue, showCat, q){
-  return '<a class="art" href="'+esc(a.url)+'" target="_top">'
+  return '<div class="art-wrap">'
+    + pickHtml({title:a.title, source:a.sourceLabel, date:fmtDate(issue.date), url:a.url})
+    + '<a class="art" href="'+esc(a.url)+'" target="_top">'
     + '<span class="body"><span class="title">'+highlight(a.title,q)+'</span>'
     + '<span class="meta">'
     + '<span class="src src-'+a.sourceKind+'">'+esc(a.sourceLabel)+'</span>'
     + (showCat ? '<span class="cat">'+esc(a.category)+'</span>' : '')
     + '<span>'+issueLabel(issue)+' · '+fmtShort(issue.date)+'</span>'
-    + '</span></span><span class="arrow" aria-hidden="true">→</span></a>';
+    + '</span></span><span class="arrow" aria-hidden="true">→</span></a></div>';
 }
 
 function groupedByCat(issue){
@@ -764,6 +856,7 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
 renderHot();
 renderStats();
 render();
+updateMailBar();
 </script>
 </body>
 </html>
