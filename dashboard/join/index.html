@@ -398,6 +398,28 @@
   nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner,nav.koda-main-menu{padding-left:16px;padding-right:16px}
 }
 </style>
+<style>
+/* 머리 통일 (2026-12-24): 로고+홈+오렌지 문구 → 큰 제목 → 설명 → 통계 칩, 공유 버튼 오른쪽 위 */
+.brand-row,.logo-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 14px}
+.logo-chip,.logo-plate,.brand-logo,.assoc-logo,.brand-logo-link{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:7px 12px;line-height:0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.logo-chip img,.logo-plate img,.brand-logo img,.assoc-logo img,.brand-logo-link img,img.brand-logo{height:32px;width:auto;display:block}
+.home-btn,.hub-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;flex:none}
+.home-btn svg,.hub-btn svg{width:20px;height:20px;flex:none}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#ff7a1a;font-size:13px;font-weight:700;letter-spacing:.02em;margin:0}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:#ff7a1a;flex:none}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-weight:800;margin:0}
+.lede,.head-sub{font-size:16px;line-height:1.65;margin:12px 0 0;max-width:720px;word-break:keep-all}
+.share-btn,.share,#shareBtn{min-height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700}
+.share-btn svg,.share svg{width:16px;height:16px}
+@media(max-width:640px){
+  .brand-row,.logo-row{gap:8px 10px;margin-bottom:12px}
+  .logo-chip,.logo-plate,.brand-logo,.assoc-logo,.brand-logo-link{padding:6px 10px;border-radius:9px}
+  .logo-chip img,.logo-plate img,.brand-logo img,.assoc-logo img,.brand-logo-link img,img.brand-logo{height:28px}
+  .home-btn,.hub-btn{width:40px;height:40px;min-height:40px}
+  h1{font-size:clamp(26px,7.4vw,34px)}
+  .lede,.head-sub{font-size:14.5px;line-height:1.6;margin-top:10px}
+}
+.hero{padding-top:26px}.hero h1{margin:0}.hero .lede{margin-top:12px}</style>
 </head>
   <body>
     <nav class="main-menu" aria-label="메인 메뉴">

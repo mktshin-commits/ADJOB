@@ -40,6 +40,14 @@
   nav.koda-main-menu{padding-left:16px;padding-right:16px}
 }
 </style>
+<style>
+/* 머리 통일 (2026-12-24): 로고+홈, 제목 규격 맞춤 (밝은 배경 유지) */
+.top-nav{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+.top-nav .logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.top-nav .logo img{height:32px!important;margin-right:2px!important}
+.top-nav .logo a{display:inline-grid;place-items:center;width:44px;height:44px;padding:0!important;border-radius:50%!important}
+@media(max-width:640px){.top-nav{padding-left:16px;padding-right:16px}.top-nav .logo{font-size:21px}.top-nav .logo img{height:28px!important}.top-nav .logo a{width:40px;height:40px}}
+</style>
 </head>
 <body>
 <nav class="koda-main-menu" aria-label="현황판 메인 메뉴"><a href="/dashboard/" target="_self">현황판</a><a href="/dashboard/newsroom/" target="_self">뉴스룸</a><a href="/dashboard/market/" target="_self">시장</a><a href="/dashboard/policy/" target="_self">정책</a><a href="/dashboard/events/" target="_self">행사</a><a href="/" target="_self" class="active" aria-current="page">애드잡</a><a href="/dashboard/glossary/" target="_self">용어</a><a href="/dashboard/public-data/" target="_self">공공자료</a><a href="/dashboard/ad-data/" target="_self">광고자료</a><a href="/dashboard/members/" target="_self">회원사</a></nav>
