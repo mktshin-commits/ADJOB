@@ -425,10 +425,8 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
         </a>
       </div>
-      <button type="button" class="share-btn" id="shareBtn" aria-label="디지털광고산업 현황판 공유하기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg>
-        공유
-      </button>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="디지털광고산업 현황판 공유하기" title="공유하기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button>
     </div>
     <h1>디지털광고산업 현황판</h1>
   </header>
@@ -682,6 +680,11 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
 .top-in>.unified-head-row{flex:1 1 auto;min-width:0}
 .top>div:first-child{flex:1 1 auto;min-width:0}
 @media(max-width:640px){.unified-head-row .home-btn,.unified-head-row .hub-btn{width:40px;height:40px;min-height:40px}}
+</style>
+<style>/* 공유 버튼 아이콘 원형 통일 (2026-12-24) */
+#shareBtn{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;font-size:0!important;flex:none!important}
+#shareBtn svg{width:20px!important;height:20px!important;flex:none}
+@media(max-width:640px){#shareBtn{width:40px!important;height:40px!important;min-height:40px!important}}
 </style>
 </body>
 </html>

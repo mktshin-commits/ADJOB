@@ -370,10 +370,8 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
       <h1>디지털광고마케팅시장분석</h1><p class="market-subtitle" style="font-size:clamp(20px,2.6vw,30px);font-weight:800;line-height:1.3;margin:14px 0 0">내년 디지털광고비, <span class="hl">12.1~12.5조 원</span>으로 봅니다</p>
     </div>
     <div class="top-actions">
-      <button class="share" id="shareBtn" type="button" aria-label="공유하기">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-        공유
-      </button>
+      <button class="share" id="shareBtn" type="button" aria-label="공유하기" title="공유하기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     </div>
   </div>
   <p class="lede">정부 공식 통계의 최신 발표(2024년 확정, 2025·2026년 추정)를 출발점으로, 2027년 전망을 시나리오 범위로 산정했습니다. 실적·추정·전망을 색과 라벨로 구분해 표기합니다.</p>
@@ -1059,6 +1057,11 @@ if(window.matchMedia){
 .top-in>.unified-head-row{flex:1 1 auto;min-width:0}
 .top>div:first-child{flex:1 1 auto;min-width:0}
 @media(max-width:640px){.unified-head-row .home-btn,.unified-head-row .hub-btn{width:40px;height:40px;min-height:40px}}
+</style>
+<style>/* 공유 버튼 아이콘 원형 통일 (2026-12-24) */
+#shareBtn{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;font-size:0!important;flex:none!important}
+#shareBtn svg{width:20px!important;height:20px!important;flex:none}
+@media(max-width:640px){#shareBtn{width:40px!important;height:40px!important;min-height:40px!important}}
 </style>
 </body>
 </html>
