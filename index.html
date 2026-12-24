@@ -18,6 +18,18 @@
 .top-nav{top:44px!important}
 @media(max-width:760px){.koda-main-menu{justify-content:flex-start;padding:6px 8px}.koda-main-menu a{padding:5px 11px;font-size:13.5px}}
 </style>
+<style id="nav-spacing-unify">
+/* 상단 메뉴 간격 통일: PC 균등 배치(최대 1120px), 모바일 왼쪽 정렬 가로 스크롤 */
+@media (min-width:1024px){
+  nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner{max-width:1120px;margin-left:auto;margin-right:auto;justify-content:space-between;padding-left:20px;padding-right:20px;overflow-x:visible}
+  nav.main-nav a,nav.main-menu a{flex:0 0 auto}
+  nav.koda-main-menu{max-width:1120px;margin-left:auto;margin-right:auto;justify-content:space-between;padding-left:20px;padding-right:20px;overflow-x:visible}
+}
+@media (max-width:1023px){
+  nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner{justify-content:flex-start;overflow-x:auto}
+  nav.main-nav a,nav.main-menu a{flex:0 0 auto}
+}
+</style>
 </head>
 <body>
 <nav class="koda-main-menu" aria-label="현황판 메인 메뉴"><a href="/dashboard/" target="_self">현황판</a><a href="/dashboard/newsroom/" target="_self">뉴스룸</a><a href="/dashboard/market/" target="_self">시장</a><a href="/dashboard/policy/" target="_self">정책</a><a href="/dashboard/events/" target="_self">행사</a><a href="/" target="_self" class="active" aria-current="page">애드잡</a><a href="/dashboard/glossary/" target="_self">용어</a><a href="/dashboard/public-data/" target="_self">공공자료</a><a href="/dashboard/ad-data/" target="_self">광고자료</a><a href="/dashboard/members/" target="_self">회원사</a></nav>

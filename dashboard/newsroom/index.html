@@ -289,6 +289,18 @@
  .search input::placeholder{font-size:15px}
 }
 </style>
+<style id="nav-spacing-unify">
+/* 상단 메뉴 간격 통일: PC 균등 배치(최대 1120px), 모바일 왼쪽 정렬 가로 스크롤 */
+@media (min-width:1024px){
+  nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner{max-width:1120px;margin-left:auto;margin-right:auto;justify-content:space-between;padding-left:20px;padding-right:20px;overflow-x:visible}
+  nav.main-nav a,nav.main-menu a{flex:0 0 auto}
+  nav.koda-main-menu{max-width:1120px;margin-left:auto;margin-right:auto;justify-content:space-between;padding-left:20px;padding-right:20px;overflow-x:visible}
+}
+@media (max-width:1023px){
+  nav.main-nav>.main-nav-inner,nav.main-nav>.main-nav-in,nav.main-menu>.main-menu-inner{justify-content:flex-start;overflow-x:auto}
+  nav.main-nav a,nav.main-menu a{flex:0 0 auto}
+}
+</style>
 </head>
 <body>
 <nav class="main-nav" aria-label="메인 메뉴">
