@@ -454,7 +454,7 @@ h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;letter-spacing:-.03em;font-
 </div>
 
 <script>
-/* 최근 3일 핫뉴스 — 날짜별로 한 건씩, 매일 한 건씩 돌아가며 보여 줍니다.
+/* 최근 3일 핫뉴스 — 날짜별로 한 건씩, 처음 열면 가장 최근 날짜 기사를 먼저 보여 줍니다.
    선정 기준: 광고·마케팅·AI·IT 관련 기사 중심으로만 고릅니다.
    신문 관련 이야기(신문협회 인사 등)는 핫뉴스에서 모두 제외합니다.
    새 기사를 넣을 때는 아래 세 건을 최근 3일 기사로 교체하면 됩니다.
@@ -556,14 +556,13 @@ function kstToday(){
   var n=new Date();
   return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
 }
-/* 오늘 날짜에 맞는 기사를 먼저 보여 주고, 그 밖의 날에는 날짜 순서대로 하루씩 넘겨 보여 줍니다. */
-function hotIndexForToday(){
-  var today=kstToday();
-  for(var k=0;k<HOT.length;k++)if(HOT[k].date===today)return k;
-  var diff=dayNumber(today)-dayNumber(HOT[HOT.length-1].date);
-  return ((HOT.length-1+diff)%HOT.length+HOT.length)%HOT.length;
+/* 처음 열면 가장 최근 날짜의 핫뉴스를 먼저 보여 줍니다. */
+function latestHotIndex(){
+  var best=0;
+  for(var k=1;k<HOT.length;k++)if(HOT[k].date>HOT[best].date)best=k;
+  return best;
 }
-var hotIdx=hotIndexForToday();
+var hotIdx=latestHotIndex();
 /* 선택한 뉴스 이메일로 보내기 — 서버 없이 메일 앱(mailto)으로 엽니다. */
 var picked = {};      /* key -> {title, source, date, url} */
 var pickRegistry = {}; /* 렌더링된 체크박스 id -> 기사 정보 */
@@ -603,17 +602,55 @@ document.getElementById("mailSend").addEventListener("click", function(){
   var list = Object.keys(picked).map(function(k){ return picked[k]; });
   if(!list.length) return;
   var subject = "KODA 뉴스룸 - 선택한 뉴스 " + list.length + "건";
-  var full = list.map(function(a,i){
-    return (i+1) + ". " + a.title + "\n   " + a.source + " · " + a.date + "\n   " + a.url;
-  }).join("\n\n");
-  var body = "KODA 뉴스룸에서 선택한 뉴스입니다.\n\n" + full + "\n";
-  var href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  if(href.length > 1900){
-    /* 메일 앱 길이 제한을 넘으면 제목·링크만 넣습니다. */
-    var compact = list.map(function(a,i){ return (i+1) + ". " + a.title + "\n   " + a.url; }).join("\n\n");
-    href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(compact + "\n");
+  function buildBody(items, compact, omitted){
+    var lines = items.map(function(a,i){
+      return compact
+        ? (i+1) + ". " + a.title + "\n   " + a.url
+        : (i+1) + ". " + a.title + "\n   " + a.source + " · " + a.date + "\n   " + a.url;
+    }).join("\n\n");
+    var body = "KODA 뉴스룸에서 선택한 뉴스입니다.\n\n" + lines + "\n";
+    if(omitted > 0) body += "\n(메일 길이 제한으로 나머지 " + omitted + "건은 제외했습니다. 나눠서 보내 주세요.)\n";
+    return body;
   }
-  window.location.href = href;
+  function mailHref(body){
+    return "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  /* 메일 앱 길이 제한(약 2,000자)을 넘지 않게, 먼저 제목·링크만으로 줄이고
+     그래도 길면 들어가는 만큼만 담습니다. */
+  var body = buildBody(list, false, 0);
+  var href = mailHref(body);
+  if(href.length > 1900){
+    body = buildBody(list, true, 0);
+    href = mailHref(body);
+  }
+  if(href.length > 1900){
+    var fit = list.length;
+    while(fit > 1 && href.length > 1900){
+      fit--;
+      body = buildBody(list.slice(0, fit), true, list.length - fit);
+      href = mailHref(body);
+    }
+  }
+  /* 메일 앱이 설정돼 있지 않으면 mailto가 아무 반응 없이 끝날 수 있어,
+     같은 내용을 클립보드에도 복사해 붙여넣을 수 있게 합니다. */
+  var copied = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(subject + "\n\n" + body).then(function(){}, function(){});
+      copied = true;
+    }
+  }catch(e){}
+  var a = document.createElement("a");
+  a.href = href;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  var count = document.getElementById("mailCount");
+  if(count){
+    count.innerHTML = copied
+      ? '메일 창을 열었습니다. 열리지 않으면 내용이 복사됐으니 메일에 붙여넣어 주세요. (선택한 뉴스 <b>' + list.length + '건</b>)'
+      : '메일 창을 열었습니다. (선택한 뉴스 <b>' + list.length + '건</b>)';
+  }
 });
 
 function renderHot(){
@@ -622,13 +659,15 @@ function renderHot(){
   var h=HOT[hotIdx];
   /* 아래 날짜 버튼은 최신 날짜부터 배치합니다(20일 → 19일 → 18일). */
   var days="";
-  for(var i=HOT.length-1;i>=0;i--){
+  var order=HOT.map(function(x,i){return i;}).sort(function(a,b){return HOT[b].date<HOT[a].date?-1:(HOT[b].date>HOT[a].date?1:0);});
+  for(var oi=0;oi<order.length;oi++){
+    var i=order[oi];
     var x=HOT[i];
     days+='<button type="button" data-hot="'+i+'" aria-pressed="'+(i===hotIdx)+'">'
       + '<span class="d">'+fmtShort(x.date)+'</span><span class="t">'+esc(x.short)+'</span></button>';
   }
   el.innerHTML='<div class="hot-head"><h2>최근 3일 <span class="accent">핫뉴스</span></h2>'
-    + '<span class="range">'+fmtShort(HOT[0].date)+' – '+fmtShort(HOT[HOT.length-1].date)+'</span></div>'
+    + '<span class="range">'+fmtShort(HOT[order[order.length-1]].date)+' – '+fmtShort(HOT[order[0]].date)+'</span></div>'
     + '<div class="hot-wrap">' + pickHtml({title:h.title, source:h.source, date:fmtDate(h.date), url:h.url})
     + '<a class="hot-card" href="'+esc(h.url)+'" target="_top">'
     + '<span class="hot-meta"><span class="day">'+fmtShort(h.date)+'</span><span>출처 · '+esc(h.source)+'</span></span>'
