@@ -1,1 +1,10 @@
-{"redirects":[{"destination":"https://koda-marketing-dashboard.vercel.app/:path*","has":[{"type":"host","value":"adjob-flax.vercel.app"}],"permanent":false,"source":"/:path*"}]}
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "adjob-flax\\.vercel\\.app" }],
+      "destination": "https://koda-marketing-dashboard.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
+}
