@@ -15,11 +15,11 @@
   "rewrites": [
     {
       "source": "/favicon.ico",
-      "destination": "/api/kodaa-icon?size=192&v=1"
+      "destination": "/api/kodaa-icon?size=192&v=3"
     },
     {
       "source": "/dashboard/favicon.ico",
-      "destination": "/api/kodaa-icon?size=192&v=1"
+      "destination": "/api/kodaa-icon?size=192&v=3"
     }
   ]
 }

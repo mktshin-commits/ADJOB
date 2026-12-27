@@ -9,25 +9,25 @@
   "theme_color": "#071426",
   "icons": [
     {
-      "src": "/api/kodaa-icon?size=192&v=2",
+      "src": "/api/kodaa-icon?size=192&v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/api/kodaa-icon?size=512&v=2",
+      "src": "/api/kodaa-icon?size=512&v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/api/kodaa-icon?size=512&maskable=1&v=2",
+      "src": "/api/kodaa-icon?size=512&maskable=1&v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/api/kodaa-icon?size=180&v=2",
+      "src": "/api/kodaa-icon?size=180&v=3",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
