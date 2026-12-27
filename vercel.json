@@ -2,9 +2,24 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "adjob-flax\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "adjob-flax\\.vercel\\.app"
+        }
+      ],
       "destination": "https://koda-marketing-dashboard.vercel.app/:path*",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/kodaa-icon?size=192&v=1"
+    },
+    {
+      "source": "/dashboard/favicon.ico",
+      "destination": "/api/kodaa-icon?size=192&v=1"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "name": "디광협현황판",
+  "short_name": "디광협현황판",
+  "lang": "ko",
+  "start_url": "/dashboard/",
+  "scope": "/dashboard/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#071426",
+  "icons": [
+    {
+      "src": "/api/kodaa-icon?size=192&v=1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/kodaa-icon?size=512&v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/kodaa-icon?size=512&maskable=1&v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/api/kodaa-icon?size=180&v=1",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
